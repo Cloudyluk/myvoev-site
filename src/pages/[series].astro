@@ -1,0 +1,116 @@
+---
+import Layout from '../layouts/VehicleLayout.astro';
+import { series, allModels } from '../data/series.ts';
+import { images } from '../data/images.ts';
+export function getStaticPaths() {
+  return series.map(s => ({ params: { series: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const others = allModels.filter(m => m.series.slug !== s.slug).slice(0, 3);
+---
+<Layout title={`MYVO ${s.name}`} description={s.desc}>
+<style is:global>
+.product{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:start}
+.gallery img.main{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border:0;border-radius:0;box-shadow:none;cursor:zoom-in}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.thumbs button{border:0;padding:0;background:none;cursor:pointer;opacity:.55}
+.thumbs button.on{opacity:1;outline:2px solid var(--green);outline-offset:-2px}
+.thumbs img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.scenename{color:var(--grey);font-size:13px;margin-top:10px}
+.info .kicker{color:var(--green);font-weight:700;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+.info h1{font-size:46px;margin:8px 0}
+.info .line{font-size:21px;color:var(--grey);font-weight:600}
+.info .desc{margin:22px 0;line-height:1.65;color:#333}
+.models{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 28px}
+.models span{border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:14px;font-weight:600}
+.actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.actions .ghost{border:1px solid var(--deep);color:var(--deep);padding:11px 26px;border-radius:999px;font-weight:600;font-size:14px}
+.uses{margin-top:36px;border-top:1px solid var(--line);padding-top:24px}
+.uses h3{font-size:16px;margin-bottom:12px}
+.uses li{list-style:none;color:#444;line-height:2}
+.uses li:before{content:"— ";color:var(--green)}
+.note{color:var(--grey);font-size:13px;line-height:1.6;margin-top:26px}
+.more{margin-top:90px}
+.more h2{font-size:32px;margin-bottom:36px}
+dialog.viewer{border:0;padding:0;width:100vw;height:100vh;max-width:none;max-height:none;background:rgba(0,0,0,.94)}
+dialog.viewer::backdrop{background:rgba(0,0,0,.94)}
+.viewer .stage{height:100%;display:flex;align-items:center;justify-content:center}
+.viewer img{max-width:94vw;max-height:86vh;object-fit:contain;transition:transform .25s}
+.viewer img.zoom{transform:scale(1.8);cursor:zoom-out}
+.viewer .bar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;color:#fff;font-size:14px}
+.viewer button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;padding:9px 18px;cursor:pointer;font-size:14px}
+.viewer .navbtn{position:absolute;top:50%;transform:translateY(-50%);font-size:26px;padding:14px 20px}
+.viewer .prev{left:18px}.viewer .next{right:18px}
+@media(max-width:900px){.product{grid-template-columns:1fr}}
+</style>
+<main class="wrap">
+<p class="crumb"><a href={base}>Home</a> / <a href={`${base}vehicles/`}>All Models</a> / MYVO {s.name}</p>
+<div class="product">
+  <div class="gallery">
+    <img class="main" id="mainImg" src={images[s.scenes[0][0]]} alt={`MYVO ${s.name} — ${s.scenes[0][1]}`}>
+    <div class="thumbs" id="thumbs">
+      {s.scenes.map(([img, label], i) => (
+        <button type="button" class={i === 0 ? 'on' : ''} data-src={images[img]} data-label={label} aria-label={label}>
+          <img src={images[img]} alt={`MYVO ${s.name} — ${label}`} loading="lazy">
+        </button>
+      ))}
+    </div>
+    <p class="scenename" id="sceneName">{s.scenes[0][1]} · click the image to view full screen</p>
+  </div>
+  <div class="info">
+    <p class="kicker">{s.name} series</p>
+    <h1>MYVO {s.name}</h1>
+    <p class="line">{s.line}</p>
+    <p class="desc">{s.desc}</p>
+    <div class="models">{s.models.map(m => <span>{m}</span>)}</div>
+    <div class="actions">
+      <a class="btn" href={`${base}#contact`}>Request a Quote</a>
+      <a class="ghost" href={`${base}#customise`}>Customise yours</a>
+    </div>
+    <div class="uses"><h3>Where it works</h3><ul>{s.uses.map(u => <li>{u}</li>)}</ul></div>
+    <p class="note">Specifications, range figures and warranty terms are published per model after factory confirmation. Vehicles are supplied for private-site use; road registration depends on local rules for the exact model.</p>
+  </div>
+</div>
+<section class="more">
+  <h2>More models</h2>
+  <div class="grid">
+  {others.map(({model, series:o}) => (
+    <div class="card">
+      <a class="imglink" href={`${base}${o.slug}/`}><img src={images[o.scenes[0][0]]} alt={`MYVO ${model}`} loading="lazy"></a>
+      <a class="read" href={`${base}${o.slug}/`}>Read More</a>
+      <h2><a href={`${base}${o.slug}/`}>MYVO {model}</a></h2>
+    </div>
+  ))}
+  </div>
+</section>
+</main>
+<dialog class="viewer" id="viewer">
+  <div class="bar"><span id="counter">1 / {s.scenes.length}</span>
+  <span><button type="button" id="zoomBtn">Zoom in</button> <button type="button" id="fsBtn">Fullscreen</button> <button type="button" id="closeBtn">Close ✕</button></span></div>
+  <button type="button" class="navbtn prev" id="prevBtn" aria-label="Previous">‹</button>
+  <div class="stage"><img id="viewerImg" src={images[s.scenes[0][0]]} alt={`MYVO ${s.name}`}></div>
+  <button type="button" class="navbtn next" id="nextBtn" aria-label="Next">›</button>
+</dialog>
+<script>
+const thumbs=[...document.querySelectorAll('#thumbs button')];
+const main=document.getElementById('mainImg'), sceneName=document.getElementById('sceneName');
+const viewer=document.getElementById('viewer'), vimg=document.getElementById('viewerImg'), counter=document.getElementById('counter');
+let cur=0;
+function show(i){cur=(i+thumbs.length)%thumbs.length;const b=thumbs[cur];
+  main.src=b.dataset.src;vimg.src=b.dataset.src;vimg.classList.remove('zoom');
+  sceneName.textContent=b.dataset.label+' · click the image to view full screen';
+  counter.textContent=(cur+1)+' / '+thumbs.length;
+  thumbs.forEach((t,j)=>t.classList.toggle('on',j===cur));}
+thumbs.forEach((b,i)=>b.onclick=()=>show(i));
+main.onclick=()=>viewer.showModal();
+document.getElementById('closeBtn').onclick=()=>viewer.close();
+document.getElementById('prevBtn').onclick=()=>show(cur-1);
+document.getElementById('nextBtn').onclick=()=>show(cur+1);
+document.getElementById('zoomBtn').onclick=()=>vimg.classList.toggle('zoom');
+vimg.onclick=()=>vimg.classList.toggle('zoom');
+document.getElementById('fsBtn').onclick=()=>{document.fullscreenElement?document.exitFullscreen():viewer.requestFullscreen()};
+viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
+document.addEventListener('keydown',e=>{if(!viewer.open)return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+</script>
+</Layout>
