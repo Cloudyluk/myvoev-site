@@ -209,6 +209,11 @@ header .btn{background:transparent;padding:9px 4px;font-size:15px}
 .showcase .herocta{bottom:34px!important}
 .stage .car{object-position:center 58%!important}
 .logo svg rect{fill:#0a2e20}
+.numbers{display:none!important}
+.product{padding:0!important;position:relative;min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;overflow:hidden}
+.product img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;object-position:center 58%;border-radius:0!important;margin:0!important;z-index:0}
+.product>*:not(img){position:relative;z-index:2}
+.product .series{margin-top:44px}
 </style>
 </head>
 <body>
@@ -224,12 +229,7 @@ header .btn{background:transparent;padding:9px 4px;font-size:15px}
 <div class="herocta"><a class="outline" href="#contact">Request a Quote</a><a class="solid" href="#showcase" id="configureBtn">Configure</a></div><div class="hint">Drag to rotate</div>
 </section>
 
-<div class="numbers">
-<div><b>2–11</b><span>Seats across five series</span></div>
-<div><b>5</b><span>Fairway · Vista · Ranger<br>Hauler · Heritage</span></div>
-<div><b>6</b><span>Custom detail groups</span></div>
-<div><b><em>Yours</em></b><span>Colours, seats and livery</span></div>
-</div>
+
 
 <section class="product grey" id="fairway">
 <div class="series">Fairway</div>
