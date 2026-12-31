@@ -264,7 +264,7 @@ document.getElementById('heroLine').textContent=s.line;const m=document.getEleme
 car.style.animation='none';void car.offsetWidth;car.style.animation='';apply()}
 document.getElementById('prevBtn').onclick=()=>show(cur-1);
 document.getElementById('nextBtn').onclick=()=>show(cur+1);
-const viewer=new window.MyvoTurntable(document.getElementById('stage'),car,document.getElementById('heroCarOver'));window.__viewer=viewer;
+const viewer=new window.MyvoTurntable(document.getElementById('stage'),car,document.getElementById('heroCarOver'));window.__viewer=viewer;viewer.setWheels([{x:38,y:72,d:13},{x:66,y:72,d:13}]);
 </script>
 </body>
 </html>
