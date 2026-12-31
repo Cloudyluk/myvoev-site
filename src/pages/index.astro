@@ -247,13 +247,14 @@ header .btn{background:transparent;padding:9px 4px;font-size:15px}
 .product img{object-fit:cover!important;width:100%!important;height:100%!important}
 #vista img,.product#vista img{object-fit:cover!important;width:100%!important;height:100%!important;object-position:center 38%!important}
 img.orig{object-fit:cover!important;width:100%!important;height:100%!important}
+.showcase{display:none!important}/* carousel hidden for now: six series first */
 .modelrow{position:relative;z-index:5;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}.modelrow a{background:rgba(255,255,255,.82);border:1.5px solid #0a2e20;color:#0a2e20;padding:11px 22px;border-radius:999px;font-weight:700;font-size:15px}.modelrow a:hover{background:#0a2e20;color:#fff}
 .logo img.logo-img{width:168px;height:auto;object-fit:contain;display:block;border-radius:6px}.flogo-img{width:280px;max-width:100%;height:auto;display:block;border-radius:12px}@media(max-width:900px){.logo img.logo-img{width:140px;height:auto}.menu{gap:18px!important;font-size:13px}}@media(max-width:640px){.logo img.logo-img{width:140px;height:auto}.menu{display:none!important}header .btn{margin-left:auto}}</style>
 </head>
 <body>
 <header><div class="nav"><a class="logo" href="#" aria-label="MYVO"><img class="logo-img" src={logoSvg} alt="MYVO Mobility Care Trust"></a><nav class="menu"><a href="#">Home</a><span class="has-panel">All Vehicles<div class="panel"><div><h3>MYVO Fairway</h3><a href="#contact">Fairway 2</a><a href="#contact">Fairway 4</a><a href="#contact">Fairway 6</a><a href="#contact">Compare</a></div><div><h3>Vista</h3><a href="#contact">Vista 8</a><a href="#contact">Vista 11</a><a href="#contact">Vista 11 Cab</a><a href="#contact">Compare</a></div><div><h3>Ranger</h3><a href="#contact">Ranger 4</a><a href="#contact">Ranger 6</a></div><div><h3>Hauler</h3><a href="#contact">Hauler 2</a><a href="#contact">Hauler 5</a></div><div><h3>Heritage</h3><a href="#contact">Heritage 4</a><a href="#contact">Heritage 6</a></div><div><h3>Move</h3><a href="#contact">Move 3</a><a href="#contact">Move 5</a><a href="#contact">Move 7</a><a href="#contact">Move 7 Chair</a></div><div><h3>Customise</h3><a href="#contact">Paint</a><a href="#contact">Seats & Interior</a><a href="#contact">Roof & Enclosure</a><a href="#contact">Fleet Livery</a></div></div></span><a href="#customise">Technology</a><a href="#support">Factory</a><a href="#support">Dealers</a><a href="#support">Support</a></nav><a class="btn" href="#contact">Request a Quote</a></div></header>
 
-<section class="showcase" id="showcase">
+<section class="showcase" id="showcase" hidden aria-hidden="true">
 <div class="info"><div class="kicker" id="heroKicker">Fairway · 2 / 4 / 6 seats</div><h1 id="heroName">Fairway 4</h1><p id="heroLine">The resort cart, finished your way.</p><a class="more" id="heroMore" href="#fairway">Learn more</a></div>
 <div class="stage" id="stage"><img draggable="false" class="car" id="heroCar" src={fairwayImg} alt="MYVO Fairway 4"><div class="floor"></div></div>
 <div class="seriesrow" id="seriesRow"></div>
