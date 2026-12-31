@@ -166,7 +166,7 @@ footer{background:#f7f5f0;border-top:1px solid rgba(23,33,28,.1);color:#43514a}
 <div class="dots" id="heroDots"></div><div class="paintname" id="paintName">Pearl White</div>
 <button class="arrow l" id="prevBtn" aria-label="Previous series">&#8249;</button>
 <button class="arrow r" id="nextBtn" aria-label="Next series">&#8250;</button>
-<div class="stage" id="stage"><canvas id="car3d" style="position:absolute;inset:0;width:100%;height:100%;z-index:2"></canvas><img draggable="false" class="car" id="heroCar" src={fairwayImg} alt="MYVO Fairway 4"><img draggable="false" class="car over" id="heroCarOver" alt="" aria-hidden="true"><div class="floor"></div></div>
+<div class="stage" id="stage"><img draggable="false" class="car" id="heroCar" src={fairwayImg} alt="MYVO Fairway 4"><img draggable="false" class="car over" id="heroCarOver" alt="" aria-hidden="true"><div class="floor"></div></div>
 <div class="info"><div class="kicker" id="heroKicker">Fairway · 2 / 4 / 6 seats</div><h1 id="heroName">Fairway 4</h1><p id="heroLine">The resort cart, finished your way.</p><a class="more" id="heroMore" href="#fairway">Explore Fairway &#8594;</a></div>
 <div class="hint">Drag to rotate</div>
 </section>
@@ -244,7 +244,7 @@ const box=document.getElementById("swatches"),name=document.getElementById("colo
 colors.forEach(([n,c],i)=>{const d=document.createElement("div");d.className="sw"+(i?"":" on");d.style.background=c;d.title=n;d.onclick=()=>{document.querySelectorAll(".sw").forEach(s=>s.classList.remove("on"));d.classList.add("on");name.textContent=n};box.appendChild(d)});
 </script>
 
-<script>import {Turntable} from '../lib/turntable.ts';window.MyvoTurntable=Turntable;import {Car3D} from '../lib/car3d.ts';window.MyvoCar3D=Car3D;</script>
+<script>import {Turntable} from '../lib/turntable.ts';window.MyvoTurntable=Turntable;</script>
 <script define:vars={{fairwayImg,vistaImg,rangerImg,heritageImg,fairwayCamo,vistaCamo,rangerCamo,heritageCamo,fairwayFront,fairwaySide,fairwayRear34,fairwayRear,fairwayPink,fairwayBlue,fairwayMint,fairwayLavender}}>
 const series=[
 {name:'Fairway',model:'Fairway 4',kicker:'Fairway · 2 / 4 / 6 seats',line:'The resort cart, finished your way.',img:fairwayImg,camo:fairwayCamo,href:'#fairway'},
@@ -256,7 +256,7 @@ let cur=0,paint=6;
 const row=document.getElementById('seriesRow'),dots=document.getElementById('heroDots'),car=document.getElementById('heroCar');
 series.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.name;b.onclick=()=>show(i);row.appendChild(b)});
 paints.forEach((c,i)=>{const b=document.createElement('button');b.style.background=c[1];b.title=c[0];b.setAttribute('aria-label',c[0]);b.onclick=()=>{paint=i;apply()};dots.appendChild(b)});
-function apply(){document.getElementById('paintName').textContent=paints[paint][0];const camo=paints[paint][2]==='camo';car.style.filter='none';const c3=document.getElementById('car3d');if(c3){const show3d=cur===0;c3.style.display='none';car.style.visibility='visible';const ov=document.getElementById('heroCarOver');if(ov)ov.style.visibility='visible';if(show3d&&window.__car3d)window.__car3d.setPaint([0xf6b8c9,0xa9d3f5,0xa8e6cf,0xc9b8ec,0xf7e3a1,0xfbc4a6,0xf4f4f2,0xc7d2dc,0x4a5d43][paint])}if(window.__viewer){if(paints[paint][2]==='camo')window.__viewer.setStill(series[cur].camo);else if(cur===0&&paint<4)window.__viewer.setStill([fairwayPink,fairwayBlue,fairwayMint,fairwayLavender][paint]);else if(cur===0)window.__viewer.setFrames([fairwayFront,series[0].img,fairwaySide,fairwayRear34,fairwayRear,fairwayRear34,fairwaySide,series[0].img]);else window.__viewer.setStill(series[cur].img)}[...dots.children].forEach((b,i)=>b.classList.toggle('on',i===paint))}
+function apply(){document.getElementById('paintName').textContent=paints[paint][0];const camo=paints[paint][2]==='camo';car.style.filter='none';if(window.__viewer){if(paints[paint][2]==='camo')window.__viewer.setStill(series[cur].camo);else if(cur===0&&paint<4)window.__viewer.setStill([fairwayPink,fairwayBlue,fairwayMint,fairwayLavender][paint]);else if(cur===0)window.__viewer.setFrames([fairwayFront,series[0].img,fairwaySide,fairwayRear34,fairwayRear,fairwayRear34,fairwaySide,series[0].img]);else window.__viewer.setStill(series[cur].img)}[...dots.children].forEach((b,i)=>b.classList.toggle('on',i===paint))}
 function show(i){cur=(i+series.length)%series.length;const s=series[cur];car.alt='MYVO '+s.model;
 document.getElementById('heroName').textContent=s.model;document.getElementById('heroKicker').textContent=s.kicker;
 document.getElementById('heroLine').textContent=s.line;const m=document.getElementById('heroMore');m.href=s.href;m.textContent='Explore '+s.name+' \u2192';
@@ -264,7 +264,7 @@ document.getElementById('heroLine').textContent=s.line;const m=document.getEleme
 car.style.animation='none';void car.offsetWidth;car.style.animation='';apply()}
 document.getElementById('prevBtn').onclick=()=>show(cur-1);
 document.getElementById('nextBtn').onclick=()=>show(cur+1);
-(function initViewer(){if(!window.MyvoTurntable||!window.MyvoCar3D){setTimeout(initViewer,30);return}window.__car3d=new window.MyvoCar3D(document.getElementById('car3d'));const viewer=new window.MyvoTurntable(document.getElementById('stage'),car,document.getElementById('heroCarOver'));window.__viewer=viewer;apply()})();
+(function initViewer(){if(!window.MyvoTurntable){setTimeout(initViewer,30);return}const viewer=new window.MyvoTurntable(document.getElementById('stage'),car,document.getElementById('heroCarOver'));window.__viewer=viewer;apply()})();
 </script>
 </body>
 </html>
