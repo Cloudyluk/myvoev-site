@@ -17,7 +17,7 @@ export class Turntable {
       const step = dx * gain;
       this.angle += step; this.wheelAngle += step * 2.4; this.vel = this.vel * 0.55 + (step * 16 / dt) * 0.45; this.render();
     });
-    const end = () => { this.drag = null; stage.style.cursor = 'grab'; if (!this.raf) this.raf = requestAnimationFrame(this.inertia); };
+    const end = () => { this.drag = null; this.vel = Math.max(-7, Math.min(7, this.vel)); stage.style.cursor = 'grab'; if (!this.raf) this.raf = requestAnimationFrame(this.inertia); };
     window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end);
   }
   private inertia = () => { if (Math.abs(this.vel) < 0.015) { this.raf = null; return; } this.angle += this.vel; this.wheelAngle += this.vel * 2.4; this.vel *= 0.95; this.render(); this.raf = requestAnimationFrame(this.inertia); };
