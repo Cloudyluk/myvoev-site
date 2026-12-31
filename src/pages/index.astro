@@ -179,6 +179,21 @@ header .btn{background:transparent;padding:9px 4px;font-size:15px}
 .showcase .seriesrow{margin-top:10px}
 @media(max-width:900px){.menu{display:none}.panel{display:none}.info h1{font-size:44px}.info p{font-size:19px}}
 .stage{height:auto!important;min-height:0}.stage .car{height:auto!important;max-height:46vh;width:auto;max-width:82vw;object-fit:contain;-webkit-mask-image:none!important;mask-image:none!important}.stage .car.over{left:50%;top:50%;transform:translate(-50%,-50%)}
+
+.showcase{min-height:calc(100vh - 64px);background:linear-gradient(180deg,#9db8cc 0%,#c3d4e2 28%,#e8e4da 58%,#f3ead9 72%,#e9e2d2 100%)!important;padding:48px 20px 34px;justify-content:flex-start}
+.showcase:before{inset:auto 0 0 0;height:30%;background:linear-gradient(180deg,transparent,rgba(255,252,244,.55));filter:none}
+.info{position:relative;z-index:5;text-align:center}
+.info h1{color:#2b211c}
+.stage{position:relative;z-index:2;width:100%;display:flex;align-items:flex-end;justify-content:center;margin-top:6px}
+.stage .car{max-height:44vh!important;max-width:min(880px,84vw)!important;filter:drop-shadow(0 26px 22px rgba(60,50,35,.28))}
+.stage .floor{display:block;position:absolute;left:50%;bottom:2%;transform:translateX(-50%);width:min(760px,72vw);height:44px;background:radial-gradient(ellipse at center,rgba(70,58,40,.34),transparent 68%);border-radius:50%}
+.herocta{position:relative;z-index:5;display:flex;gap:18px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.herocta a{min-width:230px;text-align:center;padding:15px 30px;border-radius:8px;font-size:16px;font-weight:600}
+.herocta .outline{border:1.5px solid #0a2e20;color:#0a2e20;background:rgba(255,255,255,.25)}
+.herocta .solid{background:#0a2e20;color:#fff;border:1.5px solid #0a2e20}
+.showcase .seriesrow{margin-top:20px}
+.hint{position:absolute;right:26px;bottom:26px;color:#43514a}
+@media(max-width:700px){.herocta a{min-width:160px}.stage .car{max-height:36vh!important}}
 </style>
 </head>
 <body>
@@ -191,7 +206,7 @@ header .btn{background:transparent;padding:9px 4px;font-size:15px}
 <div class="dots" id="heroDots"></div><div class="paintname" id="paintName">Pearl White</div>
 <button class="arrow l" id="prevBtn" aria-label="Previous series">&#8249;</button>
 <button class="arrow r" id="nextBtn" aria-label="Next series">&#8250;</button>
-<div class="hint">Drag to rotate</div>
+<div class="herocta"><a class="outline" href="#contact">Request a Quote</a><a class="solid" href="#customise">Configure</a></div><div class="hint">Drag to rotate</div>
 </section>
 
 <div class="numbers">
@@ -259,7 +274,7 @@ header .btn{background:transparent;padding:9px 4px;font-size:15px}
 
 <p class="note">Prototype for review. Specifications, range figures and warranty terms are published per model after factory confirmation. Vehicles are supplied for private-site use; road registration depends on market and model approval.</p>
 
-<footer><div class="f-top"><div class="f-brand"><div class="flogo">MY<span>V</span>O</div><a class="mail" href="mailto:sales@myvoev.com">sales@myvoev.com</a><a class="mail" href="mailto:parts@myvoev.com">parts@myvoev.com</a><p>Electric resort vehicles built around your site. Paint, seating, enclosure and fleet livery configured for resorts, golf courses, campuses and property teams.</p></div><nav class="f-map"><div><h4>Vehicles</h4><a href="#fairway">Fairway</a><a href="#vista">Vista</a><a href="#ranger">Ranger</a><a href="#ranger">Hauler</a><a href="#ranger">Heritage</a><a href="#ranger">Move</a></div><div><h4>Customise</h4><a href="#customise">Paint</a><a href="#customise">Seats &amp; Interior</a><a href="#customise">Roof &amp; Enclosure</a><a href="#customise">Wheels &amp; Tyres</a><a href="#customise">Fleet Livery</a></div><div><h4>Applications</h4><a href="#support">Resorts &amp; Hotels</a><a href="#support">Golf Courses</a><a href="#support">Campuses</a><a href="#support">Industrial Parks</a><a href="#support">Municipal &amp; Property</a></div><div><h4>Support</h4><a href="#support">Spare Parts</a><a href="#support">Warranty</a><a href="#support">Manuals &amp; Downloads</a><a href="#support">Dealers</a><a href="#contact">Request a Quote</a></div></nav></div><div class="f-bottom"><span>© 2026 MYVO · Electric Resort Vehicles</span><span>Built around your site.</span></div></footer>
+<footer><div class="f-top"><div class="f-brand"><div class="flogo">MY<span>V</span>O</div><a class="mail" href="mailto:sales@myvoev.com">sales@myvoev.com</a><a class="mail" href="mailto:parts@myvoev.com">parts@myvoev.com</a><p>MYVO — my world, on wheels. My Vorld, read as My World. Electric resort vehicles built around your site. Paint, seating, enclosure and fleet livery configured for resorts, golf courses, campuses and property teams.</p></div><nav class="f-map"><div><h4>Vehicles</h4><a href="#fairway">Fairway</a><a href="#vista">Vista</a><a href="#ranger">Ranger</a><a href="#ranger">Hauler</a><a href="#ranger">Heritage</a><a href="#ranger">Move</a></div><div><h4>Customise</h4><a href="#customise">Paint</a><a href="#customise">Seats &amp; Interior</a><a href="#customise">Roof &amp; Enclosure</a><a href="#customise">Wheels &amp; Tyres</a><a href="#customise">Fleet Livery</a></div><div><h4>Applications</h4><a href="#support">Resorts &amp; Hotels</a><a href="#support">Golf Courses</a><a href="#support">Campuses</a><a href="#support">Industrial Parks</a><a href="#support">Municipal &amp; Property</a></div><div><h4>Support</h4><a href="#support">Spare Parts</a><a href="#support">Warranty</a><a href="#support">Manuals &amp; Downloads</a><a href="#support">Dealers</a><a href="#contact">Request a Quote</a></div></nav></div><div class="f-bottom"><span>© 2026 MYVO · Electric Resort Vehicles</span><span>Built around your site.</span></div></footer>
 
 <script>
 const colors=[["Deep Pine","#0a2e20"],["Myvo Green","#107a3e"],["Signal Lime","#a3e635"],["Sand","#e8dcc3"],["Pearl White","#f4f4f2"],["Burgundy","#6e1423"],["Navy","#1d3a5f"],["Graphite","#2b2f33"]];
