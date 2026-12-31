@@ -7,8 +7,8 @@ export class Turntable {
     stage.style.cursor = 'grab'; stage.style.touchAction = 'none'; stage.style.userSelect = 'none';
     img.draggable = false; over.draggable = false;
     img.style.pointerEvents = 'none'; over.style.pointerEvents = 'none';
-    stage.addEventListener('pointerdown', e => { this.drag = e.clientX; this.lastT = performance.now(); this.vel = 0; if (this.raf) cancelAnimationFrame(this.raf); this.raf = null; stage.setPointerCapture(e.pointerId); stage.style.cursor = 'grabbing'; });
-    stage.addEventListener('pointermove', e => {
+    window.addEventListener('pointerdown', e => { const r=stage.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) return; this.drag = e.clientX; this.lastT = performance.now(); this.vel = 0; if (this.raf) cancelAnimationFrame(this.raf); this.raf = null;  stage.style.cursor = 'grabbing'; });
+    window.addEventListener('pointermove', e => {
       if (this.drag === null) return;
       const now = performance.now(), dx = e.clientX - this.drag; this.drag = e.clientX;
       const dt = Math.max(8, now - this.lastT); this.lastT = now;
@@ -18,7 +18,7 @@ export class Turntable {
       this.angle += step; this.wheelAngle += step * 2.4; this.vel = this.vel * 0.62 + step * 0.38; this.render();
     });
     const end = () => { this.drag = null; stage.style.cursor = 'grab'; if (!this.raf) this.raf = requestAnimationFrame(this.inertia); };
-    stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+    window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end);
   }
   private inertia = () => { if (Math.abs(this.vel) < 0.015) { this.raf = null; return; } this.angle += this.vel; this.wheelAngle += this.vel * 2.4; this.vel *= 0.945; this.render(); this.raf = requestAnimationFrame(this.inertia); };
   setFrames(frames: string[]) { this.frames = frames; frames.forEach(f => { const i = new Image(); i.src = f; }); this.render(); }
