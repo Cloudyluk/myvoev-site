@@ -196,6 +196,7 @@ header .btn{background:transparent;padding:9px 4px;font-size:15px}
 @media(max-width:700px){.herocta a{min-width:160px}.stage .car{max-height:36vh!important}}
 .showcase .dots,.paintname{display:none}.showcase.configuring .dots{display:flex}.showcase.configuring .paintname{display:block;text-align:center;margin-top:8px;font-weight:600;letter-spacing:1px}
 .stage .car{border-radius:0!important;box-shadow:none!important;background:transparent}.stage .car.over{position:absolute;left:50%;top:50%;translate:-50% -50%}.showcase .info,.showcase h1{position:relative;z-index:5}
+.showcase{min-height:calc(100vh - 64px)}.stage{position:absolute!important;inset:0;height:100%!important}.stage .car{position:absolute;inset:0;width:100%!important;height:100%!important;max-height:none!important;max-width:none!important;object-fit:cover;object-position:center 62%;border-radius:0!important;box-shadow:none!important;mask-image:none!important;-webkit-mask-image:none!important}
 </style>
 </head>
 <body>
@@ -203,7 +204,7 @@ header .btn{background:transparent;padding:9px 4px;font-size:15px}
 
 <section class="showcase" id="showcase">
 <div class="info"><div class="kicker" id="heroKicker">Fairway · 2 / 4 / 6 seats</div><h1 id="heroName">Fairway 4</h1><p id="heroLine">The resort cart, finished your way.</p><a class="more" id="heroMore" href="#fairway">Learn more</a></div>
-<div class="stage" id="stage"><img draggable="false" class="car" id="heroCar" src={fairwayImg} alt="MYVO Fairway 4"><img draggable="false" class="car over" id="heroCarOver" alt="" aria-hidden="true"><div class="floor"></div></div>
+<div class="stage" id="stage"><img draggable="false" class="car" id="heroCar" src={fairwayImg} alt="MYVO Fairway 4"><div class="floor"></div></div>
 <div class="seriesrow" id="seriesRow"></div>
 <div class="dots" id="heroDots"></div><div class="paintname" id="paintName">Pearl White</div>
 <button class="arrow l" id="prevBtn" aria-label="Previous series">&#8249;</button>
