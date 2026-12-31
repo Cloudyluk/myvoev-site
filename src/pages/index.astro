@@ -305,7 +305,7 @@ document.getElementById('heroLine').textContent=s.line;const m=document.getEleme
 car.style.animation='none';void car.offsetWidth;car.style.animation='';apply()}
 document.getElementById('prevBtn').onclick=()=>show(cur-1);
 document.getElementById('nextBtn').onclick=()=>show(cur+1);
-(function initViewer(){if(!window.MyvoTurntable){setTimeout(initViewer,30);return}const viewer=new window.MyvoTurntable(document.getElementById('stage'),car,document.getElementById('heroCarOver'));window.__viewer=viewer;apply()})();
+(function initViewer(){if(!window.MyvoTurntable){setTimeout(initViewer,30);return}const viewer=new window.MyvoTurntable(document.getElementById('stage'),car,document.createElement('img'));window.__viewer=viewer;apply()})();
 </script>
 <script>document.getElementById('configureBtn').addEventListener('click',function(e){e.preventDefault();document.getElementById('showcase').classList.toggle('configuring')});</script></body>
 </html>
