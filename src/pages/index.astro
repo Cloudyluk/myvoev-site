@@ -194,6 +194,7 @@ header .btn{background:transparent;padding:9px 4px;font-size:15px}
 .showcase .seriesrow{margin-top:20px}
 .hint{position:absolute;right:26px;bottom:26px;color:#43514a}
 @media(max-width:700px){.herocta a{min-width:160px}.stage .car{max-height:36vh!important}}
+.showcase .dots,.paintname{display:none}.showcase.configuring .dots{display:flex}.showcase.configuring .paintname{display:block;text-align:center;margin-top:8px;font-weight:600;letter-spacing:1px}
 </style>
 </head>
 <body>
@@ -206,7 +207,7 @@ header .btn{background:transparent;padding:9px 4px;font-size:15px}
 <div class="dots" id="heroDots"></div><div class="paintname" id="paintName">Pearl White</div>
 <button class="arrow l" id="prevBtn" aria-label="Previous series">&#8249;</button>
 <button class="arrow r" id="nextBtn" aria-label="Next series">&#8250;</button>
-<div class="herocta"><a class="outline" href="#contact">Request a Quote</a><a class="solid" href="#customise">Configure</a></div><div class="hint">Drag to rotate</div>
+<div class="herocta"><a class="outline" href="#contact">Request a Quote</a><a class="solid" href="#showcase" id="configureBtn">Configure</a></div><div class="hint">Drag to rotate</div>
 </section>
 
 <div class="numbers">
@@ -304,5 +305,5 @@ document.getElementById('prevBtn').onclick=()=>show(cur-1);
 document.getElementById('nextBtn').onclick=()=>show(cur+1);
 (function initViewer(){if(!window.MyvoTurntable){setTimeout(initViewer,30);return}const viewer=new window.MyvoTurntable(document.getElementById('stage'),car,document.getElementById('heroCarOver'));window.__viewer=viewer;apply()})();
 </script>
-</body>
+<script>document.getElementById('configureBtn').addEventListener('click',function(e){e.preventDefault();document.getElementById('showcase').classList.toggle('configuring')});</script></body>
 </html>
