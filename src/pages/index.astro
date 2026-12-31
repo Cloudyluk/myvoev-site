@@ -289,40 +289,6 @@ img.orig{object-fit:cover!important;width:100%!important;height:100%!important}
 #heritage .scene-slide{object-position:center center!important}
 #heritage:has(.scene-slide.on[alt*="Deep Green"]) .series,#heritage:has(.scene-slide.on[alt*="Deep Green"]) h2,#heritage:has(.scene-slide.on[alt*="Deep Green"]) p{color:#fff!important;text-shadow:0 1px 12px rgba(0,0,0,.45)}
 #heritage:has(.scene-slide.on[alt*="Deep Green"]) .links .link{color:#fff!important;border-color:rgba(255,255,255,.8)}
-
-/* Xiaomi-style product family layout below hero: centred model name, one slogan, one pill, car image below text, variant/scene text tabs */
-body{background:#ececec}
-.product.family{height:auto!important;min-height:0!important;margin-top:12px;padding:0!important;background:#fff!important;display:block;overflow:hidden;text-align:center}
-.product.family.grey{background:#f7f7f7!important}
-.family-head{padding:58px 22px 30px;text-align:center}
-.product.family .series{margin:0!important;font-size:clamp(40px,5vw,60px);line-height:1.05;font-weight:800;letter-spacing:-1px;color:#1d1d1f!important;text-transform:none}
-.product.family h2{font-size:clamp(20px,2.4vw,27px);line-height:1.35;font-weight:500;letter-spacing:0;color:#3a3a3c;margin:12px auto 0}
-.product.family h2 br{display:none}
-.product.family p{font-size:16px;line-height:1.6;color:#6e6e73!important;max-width:640px;margin:12px auto 0;padding:0}
-.product.family .modelrow{margin-top:20px;gap:0}
-.product.family .modelrow a{background:none;border:0;border-radius:0;padding:4px 14px;font-size:15px;font-weight:500;color:#3a3a3c}
-.product.family .modelrow a+a{border-left:1px solid #d2d2d7}
-.product.family .modelrow a:hover{background:none;color:#0a2e20;text-decoration:underline}
-.product.family .links{position:static!important;margin-top:24px!important;display:flex;gap:26px;justify-content:center;align-items:center;flex-wrap:wrap}
-.product.family .links .btn{background:#1d1d1f;color:#fff;padding:12px 38px;border-radius:999px;min-width:0;font-size:15px;font-weight:600}
-.product.family .links .link{background:none;border:0;color:#0066cc!important;padding:6px 2px;min-width:0;font-size:15px;font-weight:500}
-.family-media{position:relative;width:100%;height:min(68vh,720px);min-height:420px;overflow:hidden;background:#f5f5f7}
-#fairway .family-media{height:min(72vh,760px)}
-.family-media img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center 38%!important;margin:0!important;border-radius:0!important;opacity:0;transition:opacity 1s ease;pointer-events:none}
-.family-media img.on{opacity:1}
-#heritage .family-media img{object-position:center center!important}
-#heritage:has(.scene-slide.on[alt*="Deep Green"]) .series,#heritage:has(.scene-slide.on[alt*="Deep Green"]) h2{color:#1d1d1f!important;text-shadow:none}
-#heritage:has(.scene-slide.on[alt*="Deep Green"]) p{color:#6e6e73!important;text-shadow:none}
-#heritage:has(.scene-slide.on[alt*="Deep Green"]) .links .link{color:#0066cc!important;border-color:transparent}
-.product.family .sceneRow{position:static!important;display:flex;gap:0;justify-content:center;flex-wrap:wrap;padding:18px 16px 30px;background:inherit}
-.product.family .sceneRow button{border:0;background:none;color:#6e6e73;border-radius:0;padding:6px 16px;font:500 14px inherit;cursor:pointer;backdrop-filter:none}
-.product.family .sceneRow button+button{border-left:1px solid #d2d2d7}
-.product.family .sceneRow button.on{background:none;color:#1d1d1f;font-weight:700;box-shadow:inset 0 -2px 0 #0a2e20}
-.custom{margin-top:12px;min-height:0!important;padding:72px 22px!important;background:#fff!important}
-.grid{gap:12px!important;padding:12px!important;background:#ececec}
-.grid .tile{border-radius:0!important;min-height:38vh}
-.quote{padding-top:12px}
-@media(max-width:700px){.family-head{padding:40px 18px 22px}.family-media{height:46vh;min-height:300px}#fairway .family-media{height:50vh}.product.family .series{font-size:38px}.product.family h2{font-size:20px}.product.family .sceneRow button{padding:6px 10px;font-size:13px}.product.family .modelrow a{padding:4px 10px}}
 </style>
 </head>
 <body>
@@ -340,115 +306,91 @@ body{background:#ececec}
 
 
 
-<section class="product family" id="fairway">
-<div class="family-head">
+<section class="product grey" id="fairway">
 <div class="series">Fairway</div>
-<h2>The resort cart, finished your way.</h2>
+<h2>The resort cart,<br>finished your way.</h2>
 <p>Fairway 2, 4 and 6. Quiet electric drive, house colours, club livery on the side.</p>
 <div class="modelrow"><a href="#contact">Fairway 2</a><a href="#contact">Fairway 4</a><a href="#contact">Fairway 6</a></div>
-<div class="links"><a class="btn" href={`${import.meta.env.BASE_URL}fairway/`}>Learn more</a><a class="link" href="#contact">Request a Quote</a></div>
-</div>
-<div class="family-media">
+<div class="links"><a class="btn" href="#contact">Request a Quote</a><a class="link" href="#customise">Customise yours</a></div>
+<div class="sceneRow" id="fairwayScenes"><button class="on" type="button">Golf Course</button><button type="button">Resort</button><button type="button">Hotel</button><button type="button">Estate</button></div>
 <img class="scene-slide on" src={fairwayGolf} alt="Fairway 4 on a golf course">
 <img class="scene-slide" src={fairwayResort} alt="Fairway 4 at a resort" loading="lazy">
 <img class="scene-slide" src={fairwayHotel} alt="Fairway 4 at a hotel" loading="lazy">
 <img class="scene-slide" src={fairwayEstate} alt="Fairway 4 at an estate" loading="lazy">
-</div>
-<div class="sceneRow" id="fairwayScenes"><button class="on" type="button">Golf Course</button><button type="button">Resort</button><button type="button">Hotel</button><button type="button">Estate</button></div>
 </section>
 
-<section class="product family" id="vista">
-<div class="family-head">
+<section class="product" id="vista">
 <div class="series">Vista</div>
-<h2>Eleven guests. One quiet shuttle.</h2>
+<h2>Eleven guests.<br>One quiet shuttle.</h2>
 <p>Vista 8 and Vista 11 for tours and transfers. Open for the season, enclosed Vista 11 Cab when the weather turns.</p>
 <div class="modelrow"><a href="#contact">Vista 8</a><a href="#contact">Vista 11</a><a href="#contact">Vista 11 Cab</a></div>
-<div class="links"><a class="btn" href={`${import.meta.env.BASE_URL}vista/`}>Learn more</a><a class="link" href="#contact">Request a Quote</a></div>
-</div>
-<div class="family-media">
+<div class="links"><a class="btn" href="#contact">Request a Quote</a><a class="link" href="#customise">Customise yours</a></div>
+<div class="sceneRow" id="vistaScenes"><button class="on" type="button">Resort</button><button type="button">Hotel</button><button type="button">Scenic</button><button type="button">Campus</button></div>
 <img class="vista-slide on" src={vistaResort} alt="Vista 11 at a resort">
 <img class="vista-slide" src={vistaHotel} alt="Vista 11 at a hotel" loading="lazy">
 <img class="vista-slide" src={vistaScenic} alt="Vista 11 at a scenic area" loading="lazy">
 <img class="vista-slide" src={vistaCampus} alt="Vista 11 on a campus" loading="lazy">
-</div>
-<div class="sceneRow" id="vistaScenes"><button class="on" type="button">Resort</button><button type="button">Hotel</button><button type="button">Scenic</button><button type="button">Campus</button></div>
 </section>
 
-<section class="product family" id="ranger">
-<div class="family-head">
+<section class="product" id="ranger">
 <div class="series">Ranger</div>
-<h2>Property patrol, ready for the shift.</h2>
+<h2>Property patrol,<br>ready for the shift.</h2>
 <p>Ranger 4 and Ranger 6 for campuses, resorts and property teams.</p>
 <div class="modelrow"><a href="#contact">Ranger 4</a><a href="#contact">Ranger 6</a></div>
-<div class="links"><a class="btn" href={`${import.meta.env.BASE_URL}ranger/`}>Learn more</a><a class="link" href="#contact">Request a Quote</a></div>
-</div>
-<div class="family-media">
+<div class="links"><a class="btn" href="#contact">Request a Quote</a><a class="link" href="#support">Support</a></div>
+<div class="sceneRow" id="rangerScenes"><button class="on" type="button">Property</button><button type="button">Business Park</button><button type="button">Industrial</button><button type="button">Campus</button></div>
 <img class="ranger-slide on" src={rangerProperty} alt="Ranger 4 on property patrol">
 <img class="ranger-slide" src={rangerPark} alt="Ranger 4 in a business park" loading="lazy">
 <img class="ranger-slide" src={rangerIndustrial} alt="Ranger 4 in an industrial park" loading="lazy">
 <img class="ranger-slide" src={rangerCampus} alt="Ranger 4 on a campus" loading="lazy">
-</div>
-<div class="sceneRow" id="rangerScenes"><button class="on" type="button">Property</button><button type="button">Business Park</button><button type="button">Industrial</button><button type="button">Campus</button></div>
 </section>
 
-<section class="product family" id="hauler">
-<div class="family-head">
+<section class="product" id="hauler">
 <div class="series">Hauler</div>
-<h2>The working cart behind the scenes.</h2>
+<h2>The working cart<br>behind the scenes.</h2>
 <p>Hauler 2 and Hauler 5 for cargo, tools and back-of-house runs.</p>
 <div class="modelrow"><a href="#contact">Hauler 2</a><a href="#contact">Hauler 5</a></div>
-<div class="links"><a class="btn" href={`${import.meta.env.BASE_URL}hauler/`}>Learn more</a><a class="link" href="#contact">Request a Quote</a></div>
-</div>
-<div class="family-media">
+<div class="links"><a class="btn" href="#contact">Request a Quote</a><a class="link" href="#customise">Customise yours</a></div>
+<div class="sceneRow" id="haulerScenes"><button class="on" type="button">Resort</button><button type="button">Hotel</button><button type="button">Industrial</button><button type="button">Campus</button></div>
 <img class="hauler-slide on" src={haulerResort} alt="Hauler 2 at a resort">
 <img class="hauler-slide" src={haulerHotel} alt="Hauler 2 at a hotel" loading="lazy">
 <img class="hauler-slide" src={haulerIndustrial} alt="Hauler 2 in an industrial park" loading="lazy">
 <img class="hauler-slide" src={haulerCampus} alt="Hauler 2 on a campus" loading="lazy">
-</div>
-<div class="sceneRow" id="haulerScenes"><button class="on" type="button">Resort</button><button type="button">Hotel</button><button type="button">Industrial</button><button type="button">Campus</button></div>
 </section>
-<section class="product family" id="heritage">
-<div class="family-head">
+<section class="product" id="heritage">
 <div class="series">Heritage</div>
-<h2>Grand arrivals, electric quiet.</h2>
+<h2>Grand arrivals,<br>electric quiet.</h2>
 <p>Heritage 4 and Heritage 6 for weddings, hotels and grand arrivals.</p>
 <div class="modelrow"><a href="#contact">Heritage 4</a><a href="#contact">Heritage 6</a></div>
-<div class="links"><a class="btn" href={`${import.meta.env.BASE_URL}heritage/`}>Learn more</a><a class="link" href="#contact">Request a Quote</a></div>
-</div>
-<div class="family-media">
+<div class="links"><a class="btn" href="#contact">Request a Quote</a><a class="link" href="#customise">Customise yours</a></div>
+<div class="sceneRow" id="heritageScenes"><button class="on" type="button">Pearl Pink</button><button type="button">Deep Blue</button><button type="button">Deep Green</button></div>
 <img class="scene-slide on" src={heritagePink} alt="Heritage 4 in Pearl Pink">
 <img class="scene-slide" src={heritageBlue} alt="Heritage 4 in Deep Blue" loading="lazy">
 <img class="scene-slide" src={heritageGreen} alt="Heritage 4 in Deep Green" loading="lazy">
-</div>
-<div class="sceneRow" id="heritageScenes"><button class="on" type="button">Pearl Pink</button><button type="button">Deep Blue</button><button type="button">Deep Green</button></div>
 </section>
-<section class="product family" id="move">
-<div class="family-head">
+<section class="product" id="move">
 <div class="series">Move</div>
-<h2>Independence, engineered quietly.</h2>
+<h2>Independence,<br>engineered quietly.</h2>
 <p>Move 3, Move 5, Move 7 and Move 7 Chair for everyday mobility.</p>
 <div class="modelrow"><a href="#contact">Move 3</a><a href="#contact">Move 5</a><a href="#contact">Move 7</a><a href="#contact">Move 7 Chair</a></div>
-<div class="links"><a class="btn" href={`${import.meta.env.BASE_URL}move/`}>Learn more</a><a class="link" href="#contact">Request a Quote</a></div>
-</div>
-<div class="family-media">
+<div class="links"><a class="btn" href="#contact">Request a Quote</a><a class="link" href="#support">Support</a></div>
+<div class="sceneRow" id="moveScenes"><button class="on" type="button">Community</button><button type="button">Park</button><button type="button">Shopping</button><button type="button">Clinic</button></div>
 <img class="scene-slide on" src={moveCommunity} alt="Move 3 in a community">
 <img class="scene-slide" src={movePark} alt="Move 3 in a park" loading="lazy">
 <img class="scene-slide" src={moveShopping} alt="Move 3 at a shopping centre" loading="lazy">
 <img class="scene-slide" src={moveClinic} alt="Move 3 at a clinic" loading="lazy">
-</div>
-<div class="sceneRow" id="moveScenes"><button class="on" type="button">Community</button><button type="button">Park</button><button type="button">Shopping</button><button type="button">Clinic</button></div>
 </section>
-<section class="product family" id="charging"><div class="family-head"><div class="series">Charging &amp; Support</div><h2>Planned around your site.</h2><p>Charging points, parts and service planned with the fleet, site by site.</p><div class="links"><a class="btn" href="#contact">Learn more</a><a class="link" href="#contact">Request a Quote</a></div></div><div class="family-media"><img class="on" src={chargingImg} alt="MYVO charging station" loading="lazy"></div></section>
+<section class="product" id="charging"><div class="series">Charging &amp; Support</div><h2>Planned around<br>your site.</h2><p>Charging points, parts and service planned with the fleet, site by site.</p><div class="links"><a class="btn" href="#contact">Request a Quote</a><a class="link" href="#support">Support</a></div><img class="scene-slide on" src={chargingImg} alt="MYVO charging station" loading="lazy"></section>
 <section class="custom" id="customise">
 <div class="eyebrow">Customise</div>
-<h2>Pick a colour. We build around it.</h2>
+<h2>Pick a colour.<br>We build around it.</h2>
 <p>Standard colours or a specified shade. Two-tone, matte and metallic finishes, seat material and stitching to match.</p>
 <div class="swatches" id="swatches"></div>
 <div id="colorName">Deep Pine</div>
 <div class="chips"><span class="chip">Paint</span><span class="chip">Seats &amp; Interior</span><span class="chip">Roof &amp; Enclosure</span><span class="chip">Wheels &amp; Tyres</span><span class="chip">Lighting &amp; Dashboard</span><span class="chip">Fleet Livery</span></div>
 </section>
 
-<section class="custom" style="padding-bottom:8px!important"><div class="eyebrow">Explore MYVO</div><h2>Customise, support and dealers.</h2><p>One fleet, specified around your site — paint, parts and regional support.</p></section>
+<section class="custom" style="min-height:0!important;padding:72px 22px 8px!important"><div class="eyebrow">Explore MYVO</div><h2>Customise, support and dealers.</h2><p>One fleet, specified around your site — paint, parts and regional support.</p></section>
 <div class="grid" id="support">
 <div class="tile deep"><h3>Resorts &amp; Golf</h3><p>Guest transfers, member carts and housekeeping fleets in house colours.</p></div>
 <div class="tile"><h3>Campuses &amp; Parks</h3><p>Patrol, maintenance and people movement across large grounds.</p></div>
