@@ -230,6 +230,18 @@ header .btn{background:transparent;padding:9px 4px;font-size:15px}
 .stage .car{height:100%!important;width:100%!important;max-width:none;left:0!important;transform:none!important;top:0!important;object-fit:cover!important;object-position:center 42%!important}
 .stage .car{object-position:center 28%!important}.product img{object-position:center 28%!important}
 .brand-text{font-weight:900;letter-spacing:.02em;font-size:28px;color:#fff}.brand-text b{color:#a6e22e;font-weight:900}
+
+/* six series full-screen hero sections */
+.product{min-height:calc(100vh - 64px)!important;height:calc(100vh - 64px);padding:0!important;position:relative;overflow:hidden;text-align:center;background:linear-gradient(#b9d2e6 0%,#e8eef0 55%,#e9e2d6 78%,#ddd3c2 100%)!important}
+.product img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center 38%!important;transform:none!important;padding:0!important;margin:0!important;border-radius:0!important;z-index:0}
+.product img.orig{object-fit:contain!important;object-position:center 54%!important;padding:20vh 6vw 15vh!important}
+.product .series{position:relative;z-index:2;margin-top:30px!important;color:#0a2e20!important;font-size:15px;letter-spacing:.18em;text-transform:uppercase}
+.product h2{position:relative;z-index:2;font-size:clamp(38px,5vw,64px);margin:6px 22px 8px;color:#1d1d1f}
+.product p{position:relative;z-index:2;max-width:680px;margin:0 auto;padding:0 22px;color:#3a3a3c!important;font-size:19px}
+.product .links{position:absolute!important;left:0;right:0;bottom:34px;z-index:3;margin:0!important;display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap}
+.product .links .btn{background:#0a2e20;color:#fff;padding:15px 30px;border-radius:8px;min-width:210px}
+.product .links .link{color:#0a2e20!important;background:rgba(255,255,255,.35);border:1.5px solid #0a2e20;padding:14px 28px;border-radius:8px;min-width:210px;font-weight:600}
+@media(max-width:700px){.product h2{font-size:36px}.product p{font-size:16px}.product .links .btn,.product .links .link{min-width:150px;padding:12px 16px}}
 </style>
 </head>
 <body>
@@ -255,18 +267,18 @@ header .btn{background:transparent;padding:9px 4px;font-size:15px}
 <img src={fairwayImg} alt="Fairway 4">
 </section>
 
-<section class="product dark" id="vista">
+<section class="product" id="vista">
 <div class="series">Vista</div>
 <h2>Eleven guests.<br>One quiet shuttle.</h2>
 <p>Vista 8 and Vista 11 for tours and transfers. Open for the season, enclosed Vista 11 Cab when the weather turns.</p>
-<div class="links"><a class="btn" href="#contact">Request a Quote</a><a class="link" href="#customise" style="color:#2997ff">Customise yours</a></div>
+<div class="links"><a class="btn" href="#contact">Request a Quote</a><a class="link" href="#customise">Customise yours</a></div>
 <img class="orig" src={vistaImg} alt="Vista 11">
 </section>
 
 <section class="product" id="ranger">
-<div class="series">Ranger · Hauler · Heritage</div>
-<h2>Work, patrol<br>and occasion.</h2>
-<p>Ranger 4 and 6 for property patrol. Hauler 2 and 5 for cargo. Heritage 4 and 6 for weddings and grand arrivals.</p>
+<div class="series">Ranger</div>
+<h2>Property patrol,<br>ready for the shift.</h2>
+<p>Ranger 4 and Ranger 6 for campuses, resorts and property teams.</p>
 <div class="links"><a class="btn" href="#contact">Request a Quote</a><a class="link" href="#support">Support</a></div>
 <img src={rangerImg} alt="Ranger 4">
 </section>
@@ -277,6 +289,13 @@ header .btn{background:transparent;padding:9px 4px;font-size:15px}
 <p>Hauler 2 and Hauler 5 for cargo, tools and back-of-house runs.</p>
 <div class="links"><a class="btn" href="#contact">Request a Quote</a><a class="link" href="#customise">Customise yours</a></div>
 <img class="orig" src={haulerImg} alt="Hauler 2">
+</section>
+<section class="product" id="heritage">
+<div class="series">Heritage</div>
+<h2>Grand arrivals,<br>electric quiet.</h2>
+<p>Heritage 4 and Heritage 6 for weddings, hotels and grand arrivals.</p>
+<div class="links"><a class="btn" href="#contact">Request a Quote</a><a class="link" href="#customise">Customise yours</a></div>
+<img src={heritageImg} alt="Heritage 4">
 </section>
 <section class="product" id="move">
 <div class="series">Move</div>
@@ -319,7 +338,7 @@ header .btn{background:transparent;padding:9px 4px;font-size:15px}
 
 <p class="note">Prototype for review. Specifications, range figures and warranty terms are published per model after factory confirmation. Vehicles are supplied for private-site use; road registration depends on market and model approval.</p>
 
-<footer><div class="f-top"><div class="f-brand"><div class="flogo"><svg viewBox="0 0 240 240" style="width:44px;height:44px;vertical-align:middle;margin-right:10px"><rect width="240" height="240" rx="64" fill="#0a2e20"/><path d="M62 182 V62 L120 132 L178 62 V182" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M82 112 L120 158 L158 112" fill="none" stroke="#a3e635" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></svg>MY<span>V</span>O</div><a class="mail" href="mailto:sales@myvoev.com">sales@myvoev.com</a><a class="mail" href="tel:+8618261020060">+86 18261020060</a><a class="mail" href="https://wa.me/8618261020060">WhatsApp +86 18261020060</a><span class="mail">WeChat +86 18261020060</span><a class="mail" href="mailto:parts@myvoev.com">parts@myvoev.com</a><p>MYVO — my world, on wheels. My Vorld, read as My World. Electric resort vehicles built around your site. Paint, seating, enclosure and fleet livery configured for resorts, golf courses, campuses and property teams.</p></div><nav class="f-map"><div><h4>Vehicles</h4><a href="#fairway">Fairway</a><a href="#vista">Vista</a><a href="#ranger">Ranger</a><a href="#ranger">Hauler</a><a href="#ranger">Heritage</a><a href="#ranger">Move</a></div><div><h4>Customise</h4><a href="#customise">Paint</a><a href="#customise">Seats &amp; Interior</a><a href="#customise">Roof &amp; Enclosure</a><a href="#customise">Wheels &amp; Tyres</a><a href="#customise">Fleet Livery</a></div><div><h4>Applications</h4><a href="#support">Resorts &amp; Hotels</a><a href="#support">Golf Courses</a><a href="#support">Campuses</a><a href="#support">Industrial Parks</a><a href="#support">Municipal &amp; Property</a></div><div><h4>Support</h4><a href="#support">Spare Parts</a><a href="#support">Warranty</a><a href="#support">Manuals &amp; Downloads</a><a href="#support">Dealers</a><a href="#contact">Request a Quote</a></div></nav></div><div class="f-bottom"><span>© 2026 MYVO · Electric Resort Vehicles</span><span>Built around your site.</span></div></footer>
+<footer><div class="f-top"><div class="f-brand"><div class="flogo"><svg viewBox="0 0 240 240" style="width:44px;height:44px;vertical-align:middle;margin-right:10px"><rect width="240" height="240" rx="64" fill="#0a2e20"/><path d="M62 182 V62 L120 132 L178 62 V182" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M82 112 L120 158 L158 112" fill="none" stroke="#a3e635" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></svg>MY<span>V</span>O</div><a class="mail" href="mailto:sales@myvoev.com">sales@myvoev.com</a><a class="mail" href="tel:+8618261020060">+86 18261020060</a><a class="mail" href="https://wa.me/8618261020060">WhatsApp +86 18261020060</a><span class="mail">WeChat +86 18261020060</span><a class="mail" href="mailto:parts@myvoev.com">parts@myvoev.com</a><p>MYVO — my world, on wheels. My Vorld, read as My World. Electric resort vehicles built around your site. Paint, seating, enclosure and fleet livery configured for resorts, golf courses, campuses and property teams.</p></div><nav class="f-map"><div><h4>Vehicles</h4><a href="#fairway">Fairway</a><a href="#vista">Vista</a><a href="#ranger">Ranger</a><a href="#hauler">Hauler</a><a href="#heritage">Heritage</a><a href="#move">Move</a></div><div><h4>Customise</h4><a href="#customise">Paint</a><a href="#customise">Seats &amp; Interior</a><a href="#customise">Roof &amp; Enclosure</a><a href="#customise">Wheels &amp; Tyres</a><a href="#customise">Fleet Livery</a></div><div><h4>Applications</h4><a href="#support">Resorts &amp; Hotels</a><a href="#support">Golf Courses</a><a href="#support">Campuses</a><a href="#support">Industrial Parks</a><a href="#support">Municipal &amp; Property</a></div><div><h4>Support</h4><a href="#support">Spare Parts</a><a href="#support">Warranty</a><a href="#support">Manuals &amp; Downloads</a><a href="#support">Dealers</a><a href="#contact">Request a Quote</a></div></nav></div><div class="f-bottom"><span>© 2026 MYVO · Electric Resort Vehicles</span><span>Built around your site.</span></div></footer>
 
 <script>
 const colors=[["Deep Pine","#0a2e20"],["Myvo Green","#107a3e"],["Signal Lime","#a3e635"],["Sand","#e8dcc3"],["Pearl White","#f4f4f2"],["Burgundy","#6e1423"],["Navy","#1d3a5f"],["Graphite","#2b2f33"]];
@@ -333,7 +352,7 @@ const series=[
 {name:'Fairway',model:'Fairway 4',kicker:'Fairway · 2 / 4 / 6 seats',line:'The resort cart, finished your way.',img:fairwayImg,camo:fairwayCamo,href:'#fairway'},
 {name:'Vista',model:'Vista 11',kicker:'Vista · 8 / 11 seats',line:'Eleven guests. One quiet shuttle.',img:vistaImg,camo:vistaCamo,href:'#vista'},
 {name:'Ranger',model:'Ranger 4',kicker:'Ranger · 4 / 6 seats',line:'Property patrol, ready for the shift.',img:rangerImg,camo:rangerCamo,href:'#ranger'},
-{name:'Heritage',model:'Heritage 4',kicker:'Heritage · 4 / 6 seats',line:'Grand arrivals, electric quiet.',img:heritageImg,camo:heritageCamo,href:'#ranger'}];
+{name:'Heritage',model:'Heritage 4',kicker:'Heritage · 4 / 6 seats',line:'Grand arrivals, electric quiet.',img:heritageImg,camo:heritageCamo,href:'#heritage'}];
 const paints=[['Macaron Pink','#f6b8c9','none'],['Baby Blue','#a9d3f5','none'],['Mint','#a8e6cf','none'],['Lavender','#c9b8ec','none'],['Cream Yellow','#f7e3a1','none'],['Peach','#fbc4a6','none'],['Pearl White','#f4f4f2','none'],['Sky Grey','#c7d2dc','none'],['Forest Camo','repeating-linear-gradient(45deg,#3f5a3a 0 7px,#7a8b5a 7px 13px,#2c3a2e 13px 19px,#b7bd97 19px 24px)','camo']];
 let cur=0,paint=6;
 const row=document.getElementById('seriesRow'),dots=document.getElementById('heroDots'),car=document.getElementById('heroCar');
