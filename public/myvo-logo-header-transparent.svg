@@ -20,7 +20,7 @@
     <path d="M880 390 L975 615 L1172 285 L1268 700"/>
     <path d="M1358 205 L1548 475 L1738 205"/>
     <path d="M1548 460 L1548 700"/>
-    <path d="M1882 205 L2086 628 L2290 205"/>
+    <path d="M1882 205 L2086 628 L2290 205" stroke="url(#leaf)"/>
   </g>
   <ellipse cx="2592" cy="452" rx="202" ry="178" fill="none" stroke="#ffffff" stroke-width="100"/>
   <!-- leaf: two green bands with dark slit, contour traced from original artwork -->
