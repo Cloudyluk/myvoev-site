@@ -163,7 +163,7 @@ footer{background:#f7f5f0;border-top:1px solid rgba(23,33,28,.1);color:#43514a}
 
 <section class="showcase" id="showcase">
 <div class="seriesrow" id="seriesRow"></div>
-<div class="dots" id="heroDots"></div><div class="paintname" id="paintName">Macaron Pink</div>
+<div class="dots" id="heroDots"></div><div class="paintname" id="paintName">Pearl White</div>
 <button class="arrow l" id="prevBtn" aria-label="Previous series">&#8249;</button>
 <button class="arrow r" id="nextBtn" aria-label="Next series">&#8250;</button>
 <div class="stage" id="stage"><img draggable="false" class="car" id="heroCar" src={fairwayImg} alt="MYVO Fairway 4"><img draggable="false" class="car over" id="heroCarOver" alt="" aria-hidden="true"><div class="floor"></div></div>
@@ -252,7 +252,7 @@ const series=[
 {name:'Ranger',model:'Ranger 4',kicker:'Ranger · 4 / 6 seats',line:'Property patrol, ready for the shift.',img:rangerImg,camo:rangerCamo,href:'#ranger'},
 {name:'Heritage',model:'Heritage 4',kicker:'Heritage · 4 / 6 seats',line:'Grand arrivals, electric quiet.',img:heritageImg,camo:heritageCamo,href:'#ranger'}];
 const paints=[['Macaron Pink','#f6b8c9','none'],['Baby Blue','#a9d3f5','none'],['Mint','#a8e6cf','none'],['Lavender','#c9b8ec','none'],['Cream Yellow','#f7e3a1','none'],['Peach','#fbc4a6','none'],['Pearl White','#f4f4f2','none'],['Sky Grey','#c7d2dc','none'],['Forest Camo','repeating-linear-gradient(45deg,#3f5a3a 0 7px,#7a8b5a 7px 13px,#2c3a2e 13px 19px,#b7bd97 19px 24px)','camo']];
-let cur=0,paint=0;
+let cur=0,paint=6;
 const row=document.getElementById('seriesRow'),dots=document.getElementById('heroDots'),car=document.getElementById('heroCar');
 series.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.name;b.onclick=()=>show(i);row.appendChild(b)});
 paints.forEach((c,i)=>{const b=document.createElement('button');b.style.background=c[1];b.title=c[0];b.setAttribute('aria-label',c[0]);b.onclick=()=>{paint=i;apply()};dots.appendChild(b)});
