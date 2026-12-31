@@ -152,22 +152,44 @@ footer{background:#f7f5f0;border-top:1px solid rgba(23,33,28,.1);color:#43514a}
 @media(max-width:820px){.f-top{grid-template-columns:1fr}.f-map{grid-template-columns:repeat(2,1fr)}}
 .stage{cursor:grab;touch-action:none;user-select:none}.stage:active{cursor:grabbing}.stage .car{pointer-events:none;-webkit-user-drag:none}
 .stage .car.over{position:absolute;opacity:0}
+
+header{background:#333;color:#fff;border:0;position:sticky;top:0;z-index:50}
+.nav{max-width:1440px;padding:0 36px;height:64px;gap:24px}
+.logo{color:#fff}.logo svg{width:150px!important;height:44px!important}
+.menu{margin:0 auto;gap:56px;font-size:15px;height:64px;align-items:stretch}
+.menu>a,.menu .has-panel{display:flex;align-items:center;color:#eee;position:relative}
+.menu>a:hover,.has-panel:hover{color:#fff}
+.has-panel{cursor:pointer}
+.has-panel:after{content:"";position:absolute;left:0;right:0;bottom:14px;height:2px;background:#fff;opacity:0}
+.has-panel:hover:after{opacity:1}
+.panel{position:fixed;left:0;right:0;top:64px;background:rgba(105,108,110,.97);color:#fff;padding:42px 6vw 48px;display:grid;grid-template-columns:repeat(7,1fr);gap:36px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:.25s;z-index:49}
+.has-panel:hover .panel,.panel:hover{opacity:1;visibility:visible;transform:none}
+.panel h3{font-size:21px;letter-spacing:2px;margin-bottom:22px;font-weight:800}
+.panel a{display:block;color:#e8e8e8;font-size:15px;margin:13px 0}
+.panel a:hover{color:#fff;text-decoration:underline}
+header .btn{background:transparent;padding:9px 4px;font-size:15px}
+.showcase{min-height:calc(100vh - 64px);background:linear-gradient(180deg,#fff 0,#fdf6ec 45%,#eef6fb 100%);padding-top:54px}
+.info{position:relative;left:auto;bottom:auto;z-index:5;text-align:center;max-width:900px;margin:0 auto}
+.info .kicker{color:#6e6e73;letter-spacing:3px}
+.info h1{font-size:76px;letter-spacing:-2px;color:#2b211c;margin:8px 0 12px}
+.info p{font-size:26px;color:#4a3a33;margin-bottom:18px}
+.info .more{background:none;color:#2b211c;border-bottom:2px solid #2b211c;border-radius:0;padding:4px 2px;font-size:18px}
+.stage{position:relative;inset:auto;width:100%;height:52vh;flex:none}
+.stage .car{height:52vh;max-width:82vw}
+.showcase .seriesrow{margin-top:10px}
+@media(max-width:900px){.menu{display:none}.panel{display:none}.info h1{font-size:44px}.info p{font-size:19px}}
 </style>
 </head>
 <body>
-<header><div class="nav">
-<a class="logo" href="#" aria-label="MYVO"><svg viewBox="0 0 820 240" style="width:190px;height:56px" role="img" aria-label="MYVO"><rect width="240" height="240" rx="64" fill="#07332a"/><path d="M62 182 V62 L120 132 L178 62 V182" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M82 112 L120 158 L158 112" fill="none" stroke="#a3e635" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><g fill="none" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"><path d="M292 182 V58 L344 132 L396 58 V182" stroke="#101814"/><path d="M430 58 L482 116 L534 58 M482 116 V182" stroke="#101814"/><path d="M568 58 L620 182 L672 58" stroke="#a3e635"/></g><ellipse cx="748" cy="120" rx="56" ry="62" fill="none" stroke="#101814" stroke-width="34"/></svg></a>
-<nav class="menu"><a href="#fairway">Fairway</a><a href="#vista">Vista</a><a href="#ranger">Ranger</a><a href="#customise">Customise</a><a href="#support">Support</a></nav>
-<a class="btn" href="#contact">Request a Quote</a>
-</div></header>
+<header><div class="nav"><a class="logo" href="#" aria-label="MYVO"><svg viewBox="0 0 820 240" style="width:190px;height:56px" role="img" aria-label="MYVO"><rect width="240" height="240" rx="64" fill="#07332a"/><path d="M62 182 V62 L120 132 L178 62 V182" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M82 112 L120 158 L158 112" fill="none" stroke="#a3e635" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><g fill="none" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"><path d="M292 182 V58 L344 132 L396 58 V182" stroke="#101814"/><path d="M430 58 L482 116 L534 58 M482 116 V182" stroke="#101814"/><path d="M568 58 L620 182 L672 58" stroke="#a3e635"/></g><ellipse cx="748" cy="120" rx="56" ry="62" fill="none" stroke="#101814" stroke-width="34"/></svg></a><nav class="menu"><a href="#">Home</a><span class="has-panel">All Vehicles<div class="panel"><div><h3>MYVO Fairway</h3><a href="#contact">Fairway 2</a><a href="#contact">Fairway 4</a><a href="#contact">Fairway 6</a><a href="#contact">Compare</a></div><div><h3>Vista</h3><a href="#contact">Vista 8</a><a href="#contact">Vista 11</a><a href="#contact">Vista 11 Cab</a><a href="#contact">Compare</a></div><div><h3>Ranger</h3><a href="#contact">Ranger 4</a><a href="#contact">Ranger 6</a></div><div><h3>Hauler</h3><a href="#contact">Hauler 2</a><a href="#contact">Hauler 5</a></div><div><h3>Heritage</h3><a href="#contact">Heritage 4</a><a href="#contact">Heritage 6</a></div><div><h3>Move</h3><a href="#contact">Move 3</a><a href="#contact">Move 5</a><a href="#contact">Move 7</a><a href="#contact">Move 7 Chair</a></div><div><h3>Customise</h3><a href="#contact">Paint</a><a href="#contact">Seats & Interior</a><a href="#contact">Roof & Enclosure</a><a href="#contact">Fleet Livery</a></div></div></span><a href="#customise">Technology</a><a href="#support">Factory</a><a href="#support">Dealers</a><a href="#support">Support</a></nav><a class="btn" href="#contact">Request a Quote</a></div></header>
 
 <section class="showcase" id="showcase">
+<div class="info"><div class="kicker" id="heroKicker">Fairway · 2 / 4 / 6 seats</div><h1 id="heroName">Fairway 4</h1><p id="heroLine">The resort cart, finished your way.</p><a class="more" id="heroMore" href="#fairway">Learn more</a></div>
+<div class="stage" id="stage"><img draggable="false" class="car" id="heroCar" src={fairwayImg} alt="MYVO Fairway 4"><img draggable="false" class="car over" id="heroCarOver" alt="" aria-hidden="true"><div class="floor"></div></div>
 <div class="seriesrow" id="seriesRow"></div>
 <div class="dots" id="heroDots"></div><div class="paintname" id="paintName">Pearl White</div>
 <button class="arrow l" id="prevBtn" aria-label="Previous series">&#8249;</button>
 <button class="arrow r" id="nextBtn" aria-label="Next series">&#8250;</button>
-<div class="stage" id="stage"><img draggable="false" class="car" id="heroCar" src={fairwayImg} alt="MYVO Fairway 4"><img draggable="false" class="car over" id="heroCarOver" alt="" aria-hidden="true"><div class="floor"></div></div>
-<div class="info"><div class="kicker" id="heroKicker">Fairway · 2 / 4 / 6 seats</div><h1 id="heroName">Fairway 4</h1><p id="heroLine">The resort cart, finished your way.</p><a class="more" id="heroMore" href="#fairway">Explore Fairway &#8594;</a></div>
 <div class="hint">Drag to rotate</div>
 </section>
 
@@ -259,7 +281,7 @@ paints.forEach((c,i)=>{const b=document.createElement('button');b.style.backgrou
 function apply(){document.getElementById('paintName').textContent=paints[paint][0];const camo=paints[paint][2]==='camo';car.style.filter='none';if(window.__viewer){if(paints[paint][2]==='camo')window.__viewer.setStill(series[cur].camo);else if(cur===0&&paint<4)window.__viewer.setStill([fairwayPink,fairwayBlue,fairwayMint,fairwayLavender][paint]);else if(cur===0)window.__viewer.setFrames([fairwayFront,series[0].img,fairwaySide,fairwayRear34,fairwayRear,fairwayRear34,fairwaySide,series[0].img]);else window.__viewer.setStill(series[cur].img)}[...dots.children].forEach((b,i)=>b.classList.toggle('on',i===paint))}
 function show(i){cur=(i+series.length)%series.length;const s=series[cur];car.alt='MYVO '+s.model;
 document.getElementById('heroName').textContent=s.model;document.getElementById('heroKicker').textContent=s.kicker;
-document.getElementById('heroLine').textContent=s.line;const m=document.getElementById('heroMore');m.href=s.href;m.textContent='Explore '+s.name+' \u2192';
+document.getElementById('heroLine').textContent=s.line;const m=document.getElementById('heroMore');m.href=s.href;m.textContent='Learn more';
 [...row.children].forEach((b,j)=>b.classList.toggle('on',j===cur));
 car.style.animation='none';void car.offsetWidth;car.style.animation='';apply()}
 document.getElementById('prevBtn').onclick=()=>show(cur-1);

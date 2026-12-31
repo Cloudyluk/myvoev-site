@@ -15,12 +15,12 @@ export class Turntable {
       const speed = Math.abs(dx) / dt; // px/ms
       const gain = 0.22 + 0.85 * (1 - Math.exp(-speed / 1.1)); // stepless, Apple-like
       const step = dx * gain;
-      this.angle += step; this.wheelAngle += step * 2.4; this.vel = this.vel * 0.62 + step * 0.38; this.render();
+      this.angle += step; this.wheelAngle += step * 2.4; this.vel = this.vel * 0.55 + (step * 16 / dt) * 0.45; this.render();
     });
     const end = () => { this.drag = null; stage.style.cursor = 'grab'; if (!this.raf) this.raf = requestAnimationFrame(this.inertia); };
     window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end);
   }
-  private inertia = () => { if (Math.abs(this.vel) < 0.015) { this.raf = null; return; } this.angle += this.vel; this.wheelAngle += this.vel * 2.4; this.vel *= 0.945; this.render(); this.raf = requestAnimationFrame(this.inertia); };
+  private inertia = () => { if (Math.abs(this.vel) < 0.015) { this.raf = null; return; } this.angle += this.vel; this.wheelAngle += this.vel * 2.4; this.vel *= 0.95; this.render(); this.raf = requestAnimationFrame(this.inertia); };
   setFrames(frames: string[]) { this.frames = frames; frames.forEach(f => { const i = new Image(); i.src = f; }); this.render(); }
   setWheels(spots: {x:number;y:number;d:number}[]) { this.wheels.forEach(w=>w.remove()); this.wheels = spots.map(s=>{ const d=document.createElement('div'); d.style.cssText=`position:absolute;left:${s.x}%;top:${s.y}%;width:${s.d}%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:.55;background:repeating-conic-gradient(from 0deg,rgba(20,24,22,.0) 0 18deg,rgba(20,24,22,.55) 18deg 24deg,rgba(20,24,22,0) 24deg 60deg);mix-blend-mode:multiply`; this.stage.appendChild(d); return d; }); }
   setStill(src: string) { this.frames = []; this.still = src; this.render(); }
