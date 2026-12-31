@@ -247,6 +247,7 @@ header .btn{background:transparent;padding:9px 4px;font-size:15px}
 .product img{object-fit:cover!important;width:100%!important;height:100%!important}
 #vista img,.product#vista img{object-fit:cover!important;width:100%!important;height:100%!important;object-position:center 38%!important}
 img.orig{object-fit:cover!important;width:100%!important;height:100%!important}
+.modelrow{position:relative;z-index:5;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}.modelrow a{background:rgba(255,255,255,.82);border:1.5px solid #0a2e20;color:#0a2e20;padding:11px 22px;border-radius:999px;font-weight:700;font-size:15px}.modelrow a:hover{background:#0a2e20;color:#fff}
 .logo img.logo-img{width:168px;height:auto;object-fit:contain;display:block;border-radius:6px}.flogo-img{width:280px;max-width:100%;height:auto;display:block;border-radius:12px}@media(max-width:900px){.logo img.logo-img{width:140px;height:auto}.menu{gap:18px!important;font-size:13px}}@media(max-width:640px){.logo img.logo-img{width:140px;height:auto}.menu{display:none!important}header .btn{margin-left:auto}}</style>
 </head>
 <body>
@@ -259,7 +260,7 @@ img.orig{object-fit:cover!important;width:100%!important;height:100%!important}
 <div class="dots" id="heroDots"></div><div class="paintname" id="paintName">Pearl White</div>
 <button class="arrow l" id="prevBtn" aria-label="Previous series">&#8249;</button>
 <button class="arrow r" id="nextBtn" aria-label="Next series">&#8250;</button>
-<div class="herocta"><a class="outline" href="#contact">Request a Quote</a><a class="solid" href="#showcase" id="configureBtn">Configure</a></div><div class="hint">Drag to rotate</div>
+<div class="herocta"><a class="outline" href="#contact">Request a Quote</a><a class="solid" href="#fairway" id="chooseModelBtn">Choose Fairway Models</a></div><div class="hint">Drag to rotate</div>
 </section>
 
 
@@ -268,6 +269,7 @@ img.orig{object-fit:cover!important;width:100%!important;height:100%!important}
 <div class="series">Fairway</div>
 <h2>The resort cart,<br>finished your way.</h2>
 <p>Fairway 2, 4 and 6. Quiet electric drive, house colours, club livery on the side.</p>
+<div class="modelrow"><a href="#contact">Fairway 2</a><a href="#contact">Fairway 4</a><a href="#contact">Fairway 6</a></div>
 <div class="links"><a class="btn" href="#contact">Request a Quote</a><a class="link" href="#customise">Customise yours</a></div>
 <img src={fairwayImg} alt="Fairway 4">
 </section>
@@ -276,6 +278,7 @@ img.orig{object-fit:cover!important;width:100%!important;height:100%!important}
 <div class="series">Vista</div>
 <h2>Eleven guests.<br>One quiet shuttle.</h2>
 <p>Vista 8 and Vista 11 for tours and transfers. Open for the season, enclosed Vista 11 Cab when the weather turns.</p>
+<div class="modelrow"><a href="#contact">Vista 8</a><a href="#contact">Vista 11</a><a href="#contact">Vista 11 Cab</a></div>
 <div class="links"><a class="btn" href="#contact">Request a Quote</a><a class="link" href="#customise">Customise yours</a></div>
 <img src={vistaImg} alt="Vista 11">
 </section>
@@ -284,6 +287,7 @@ img.orig{object-fit:cover!important;width:100%!important;height:100%!important}
 <div class="series">Ranger</div>
 <h2>Property patrol,<br>ready for the shift.</h2>
 <p>Ranger 4 and Ranger 6 for campuses, resorts and property teams.</p>
+<div class="modelrow"><a href="#contact">Ranger 4</a><a href="#contact">Ranger 6</a></div>
 <div class="links"><a class="btn" href="#contact">Request a Quote</a><a class="link" href="#support">Support</a></div>
 <img src={rangerImg} alt="Ranger 4">
 </section>
@@ -292,6 +296,7 @@ img.orig{object-fit:cover!important;width:100%!important;height:100%!important}
 <div class="series">Hauler</div>
 <h2>The working cart<br>behind the scenes.</h2>
 <p>Hauler 2 and Hauler 5 for cargo, tools and back-of-house runs.</p>
+<div class="modelrow"><a href="#contact">Hauler 2</a><a href="#contact">Hauler 5</a></div>
 <div class="links"><a class="btn" href="#contact">Request a Quote</a><a class="link" href="#customise">Customise yours</a></div>
 <img class="orig" src={haulerImg} alt="Hauler 2">
 </section>
@@ -299,6 +304,7 @@ img.orig{object-fit:cover!important;width:100%!important;height:100%!important}
 <div class="series">Heritage</div>
 <h2>Grand arrivals,<br>electric quiet.</h2>
 <p>Heritage 4 and Heritage 6 for weddings, hotels and grand arrivals.</p>
+<div class="modelrow"><a href="#contact">Heritage 4</a><a href="#contact">Heritage 6</a></div>
 <div class="links"><a class="btn" href="#contact">Request a Quote</a><a class="link" href="#customise">Customise yours</a></div>
 <img src={heritageImg} alt="Heritage 4">
 </section>
@@ -306,6 +312,7 @@ img.orig{object-fit:cover!important;width:100%!important;height:100%!important}
 <div class="series">Move</div>
 <h2>Independence,<br>engineered quietly.</h2>
 <p>Move 3, Move 5, Move 7 and Move 7 Chair for everyday mobility.</p>
+<div class="modelrow"><a href="#contact">Move 3</a><a href="#contact">Move 5</a><a href="#contact">Move 7</a><a href="#contact">Move 7 Chair</a></div>
 <div class="links"><a class="btn" href="#contact">Request a Quote</a><a class="link" href="#support">Support</a></div>
 <img class="orig" src={moveImg} alt="Move 3">
 </section>
@@ -366,12 +373,12 @@ paints.forEach((c,i)=>{const b=document.createElement('button');b.style.backgrou
 function apply(){document.getElementById('paintName').textContent=paints[paint][0];const camo=paints[paint][2]==='camo';car.style.filter='none';if(window.__viewer){if(paints[paint][2]==='camo')window.__viewer.setStill(series[cur].camo);else if(cur===0&&paint<4)window.__viewer.setStill([fairwayPink,fairwayBlue,fairwayMint,fairwayLavender][paint]);else if(cur===0)window.__viewer.setFrames([fairwayFront,series[0].img,fairwaySide,fairwayRear34,fairwayRear,fairwayRear34,fairwaySide,series[0].img]);else window.__viewer.setStill(series[cur].img)}[...dots.children].forEach((b,i)=>b.classList.toggle('on',i===paint))}
 function show(i){cur=(i+series.length)%series.length;const s=series[cur];car.alt='MYVO '+s.model;
 document.getElementById('heroName').textContent=s.model;document.getElementById('heroKicker').textContent=s.kicker;
-document.getElementById('heroLine').textContent=s.line;const m=document.getElementById('heroMore');m.href=s.href;m.textContent='Learn more';
+document.getElementById('heroLine').textContent=s.line;const m=document.getElementById('heroMore');m.href=s.href;m.textContent='Learn more';const c=document.getElementById('chooseModelBtn');c.href=s.href;c.textContent='Choose '+s.name+' Models';
 [...row.children].forEach((b,j)=>b.classList.toggle('on',j===cur));
 car.style.animation='none';void car.offsetWidth;car.style.animation='';apply()}
 document.getElementById('prevBtn').onclick=()=>show(cur-1);
 document.getElementById('nextBtn').onclick=()=>show(cur+1);
 (function initViewer(){if(!window.MyvoTurntable){setTimeout(initViewer,30);return}const viewer=new window.MyvoTurntable(document.getElementById('stage'),car,document.createElement('img'));window.__viewer=viewer;apply()})();
 </script>
-<script>document.getElementById('configureBtn').addEventListener('click',function(e){e.preventDefault();document.getElementById('showcase').classList.toggle('configuring')});</script></body>
+</body>
 </html>
