@@ -1,21 +1,29 @@
 ---
 import Layout from '../../layouts/VehicleLayout.astro';
-import { allModels } from '../../data/series.ts';
 import { images } from '../../data/images.ts';
 const base = import.meta.env.BASE_URL;
+const cards = [
+  { name:'Fairway 2', slug:'fairway', img:'model-fairway-2' },
+  { name:'Fairway 4', slug:'fairway', img:'fairway-golf' },
+  { name:'Fairway 6', slug:'fairway', img:'model-fairway-6' },
+  { name:'Vista 8 / 11 / 11 Cab', slug:'vista', img:'vista-resort' },
+  { name:'Ranger 4 / 6', slug:'ranger', img:'ranger-property' },
+  { name:'Hauler 2 / 5', slug:'hauler', img:'hauler-resort' },
+  { name:'Heritage 4 / 6', slug:'heritage', img:'heritage-wedding' },
+  { name:'Move 3 / 5 / 7 / 7 Chair', slug:'move', img:'move-community' },
+];
 ---
 <Layout title="All Models" description="All MYVO electric resort vehicles: Fairway, Vista, Ranger, Hauler, Heritage and Move.">
 <main class="wrap">
 <p class="crumb"><a href={base}>Home</a> / All Models</p>
 <h1>All Models</h1>
-<p class="count">Showing all {allModels.length} results</p>
+<p class="count">Showing all {cards.length} results</p>
 <div class="grid">
-{allModels.map(({model, series:s}, i) => (
+{cards.map((c, i) => (
   <div class="card">
-    <a class="imglink" href={`${base}${s.slug}/`}><img src={images[s.scenes[i % s.scenes.length][0]]} alt={`MYVO ${model}`} loading={i < 3 ? 'eager' : 'lazy'}></a>
-    <a class="read" href={`${base}${s.slug}/`}>Read More</a>
-    <h2><a href={`${base}${s.slug}/`}>MYVO {model}</a></h2>
-    <p class="scene">{s.name} series · {s.scenes[i % s.scenes.length][1]}</p>
+    <a class="imglink" href={`${base}${c.slug}/`}><img src={images[c.img]} alt={`MYVO ${c.name}`} loading={i < 3 ? 'eager' : 'lazy'}></a>
+    <a class="read" href={`${base}${c.slug}/`}>Read More</a>
+    <h2><a href={`${base}${c.slug}/`}>MYVO {c.name}</a></h2>
   </div>
 ))}
 </div>
