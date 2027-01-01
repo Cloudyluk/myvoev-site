@@ -311,7 +311,7 @@ img.orig{object-fit:cover!important;width:100%!important;height:100%!important}
 .wide .tbtn{border:1px solid rgba(255,255,255,.85);color:#fff;border-radius:8px;padding:13px 54px;font-size:15px}
 .wide .tbtn:hover{background:#fff;color:#0a2e20}
 @media(max-width:820px){.techgrid{grid-template-columns:1fr}.tech h2{font-size:32px}.tcard{min-height:480px}.wide img{height:420px}}
-</style>
+.tcard{position:relative}.thead{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:22px}.tcard img{filter:brightness(.58) saturate(.9)}.tcard .thead{position:relative;z-index:2}</style>
 </head>
 <body>
 <header><div class="nav"><a class="logo" href="#" aria-label="MYVO"><img class="logo-img" src={logoSvg} alt="MYVO Mobility Care Trust"></a><nav class="menu"><a href="#">Home</a><span class="has-panel">All Vehicles<div class="panel"><div><h3>MYVO Fairway</h3><a href="fairway/">Fairway 2</a><a href="fairway/">Fairway 4</a><a href="fairway/">Fairway 6</a><a href="vehicles/">Compare</a></div><div><h3>Vista</h3><a href="vista/">Vista 8</a><a href="vista/">Vista 11</a><a href="vista/">Vista 11 Cab</a><a href="vehicles/">Compare</a></div><div><h3>Ranger</h3><a href="ranger/">Ranger 4</a><a href="ranger/">Ranger 6</a></div><div><h3>Hauler</h3><a href="hauler/">Hauler 2</a><a href="hauler/">Hauler 5</a></div><div><h3>Heritage</h3><a href="heritage/">Heritage 4</a><a href="heritage/">Heritage 6</a></div><div><h3>Move</h3><a href="move/">Move 3</a><a href="move/">Move 5</a><a href="move/">Move 7</a><a href="move/">Move 7 Chair</a></div><div><h3>Customise</h3><a href="#contact">Paint</a><a href="#contact">Seats & Interior</a><a href="#contact">Roof & Enclosure</a><a href="#contact">Fleet Livery</a></div></div></span><a href="#technology">Technology</a><a href="#support">Factory</a><a href="#support">Dealers</a><a href="#support">Support</a></nav><a class="btn" href="#contact">Request a Quote</a></div></header>
@@ -404,25 +404,18 @@ img.orig{object-fit:cover!important;width:100%!important;height:100%!important}
 <img class="scene-slide" src={moveClinic} alt="Move 3 at a clinic" loading="lazy">
 </section>
 
-<section class="tech" id="technology">
+<section class="tech" id="technology"><span id="customise"></span>
 <h2>Explore MYVO Technology</h2>
 <p class="tsub">Electric drive, built around your site</p>
 <div class="techgrid">
 <div class="tcard"><div class="thead"><h3>Lithium Battery System</h3><a class="tbtn" href="vehicles/">Learn more</a></div><img src={images['tech-battery']} alt="MYVO lithium battery pack" loading="lazy"></div>
 <div class="tcard"><div class="thead"><h3>MYVO Electric Drive</h3><a class="tbtn" href="vehicles/">Learn more</a></div><img src={images['tech-motor']} alt="MYVO electric drive motor" loading="lazy"></div>
-<div class="tcard"><div class="thead"><h3>Paint &amp; Customise</h3><a class="tbtn" href="#customise">Learn more</a></div><img src={images['fairway-pink']} alt="Fairway in a custom colour" loading="lazy"></div>
+<div class="tcard"><div class="thead"><h3>Paint &amp; Customise</h3><a class="tbtn" href="#contact">Learn more</a></div><img src={images['fairway-pink']} alt="Fairway in a custom colour" loading="lazy"></div>
 <div class="tcard"><div class="thead"><h3>Charging &amp; Support</h3><a class="tbtn" href="#support">Learn more</a></div><img src={images['charging']} alt="MYVO charging station" loading="lazy"></div>
 </div>
-<div class="wide"><img src={images['charging']} alt="MYVO charging station at dusk" loading="lazy"><div class="whead"><h3>Charging, where your fleet sleeps</h3><p>Resorts, hotels, campuses and parks — one fleet, one charging routine.</p><a class="tbtn" href="#contact">Request a Quote</a></div></div>
+<div class="wide"><img src={images['charging']} alt="MYVO charging station at dusk" loading="lazy"><div class="whead"><h3>Built around your site</h3><p>Paint, seating, enclosure and fleet livery configured for resorts, hotels, campuses and parks.</p><a class="tbtn" href="#contact">Learn more</a></div></div>
 </section>
-<section class="custom" id="customise">
-<div class="eyebrow">Customise</div>
-<h2>Pick a colour.<br>We build around it.</h2>
-<p>Standard colours or a specified shade. Two-tone, matte and metallic finishes, seat material and stitching to match.</p>
-<div class="swatches" id="swatches"></div>
-<div id="colorName">Deep Pine</div>
-<div class="chips"><span class="chip">Paint</span><span class="chip">Seats &amp; Interior</span><span class="chip">Roof &amp; Enclosure</span><span class="chip">Wheels &amp; Tyres</span><span class="chip">Lighting &amp; Dashboard</span><span class="chip">Fleet Livery</span></div>
-</section>
+
 
 <div class="grid" id="support">
 <div class="tile deep"><h3>Resorts &amp; Golf</h3><p>Guest transfers, member carts and housekeeping fleets in house colours.</p></div>
@@ -435,7 +428,7 @@ img.orig{object-fit:cover!important;width:100%!important;height:100%!important}
 <div>
 <h2>Request a quote.</h2>
 <p>Tell us the site, the seats and the quantity. We reply with model, specification and custom details priced line by line.</p>
-<p style="margin-top:20px;color:var(--ink)"><b>sales@myvoev.com</b></p>
+<p style="margin-top:20px;color:var(--ink)"><b>+86 18261020060 · WhatsApp / WeChat</b></p>
 </div>
 <form onsubmit="return false">
 <input placeholder="Name"><input placeholder="Country">
@@ -449,12 +442,9 @@ img.orig{object-fit:cover!important;width:100%!important;height:100%!important}
 
 <p class="note">Prototype for review. Specifications, range figures and warranty terms are published per model after factory confirmation. Vehicles are supplied for private-site use; road registration depends on market and model approval.</p>
 
-<footer><div class="f-top"><div class="f-brand"><div class="flogo"><img class="flogo-img" src={footerLogoSvg} alt="MYVO Mobility Care Trust"></div><a class="mail" href="mailto:sales@myvoev.com">sales@myvoev.com</a><a class="mail" href="tel:+8618261020060">+86 18261020060</a><a class="mail" href="https://wa.me/8618261020060">WhatsApp +86 18261020060</a><span class="mail">WeChat +86 18261020060</span><a class="mail" href="mailto:parts@myvoev.com">parts@myvoev.com</a><p>MYVO — my world, on wheels. My Vorld, read as My World. Electric resort vehicles built around your site. Paint, seating, enclosure and fleet livery configured for resorts, golf courses, campuses and property teams.</p></div><nav class="f-map"><div><h4>Vehicles</h4><a href="#fairway">Fairway</a><a href="#vista">Vista</a><a href="#ranger">Ranger</a><a href="#hauler">Hauler</a><a href="#heritage">Heritage</a><a href="#move">Move</a></div><div><h4>Customise</h4><a href="#customise">Paint</a><a href="#customise">Seats &amp; Interior</a><a href="#customise">Roof &amp; Enclosure</a><a href="#customise">Wheels &amp; Tyres</a><a href="#customise">Fleet Livery</a></div><div><h4>Applications</h4><a href="#support">Resorts &amp; Hotels</a><a href="#support">Golf Courses</a><a href="#support">Campuses</a><a href="#support">Industrial Parks</a><a href="#support">Municipal &amp; Property</a></div><div><h4>Support</h4><a href="#support">Spare Parts</a><a href="#support">Warranty</a><a href="#support">Manuals &amp; Downloads</a><a href="#support">Dealers</a><a href="#contact">Request a Quote</a></div></nav></div><div class="f-bottom"><span>© 2026 MYVO · Electric Resort Vehicles</span><span>Built around your site.</span></div></footer>
+<footer><div class="f-top"><div class="f-brand"><div class="flogo"><img class="flogo-img" src={footerLogoSvg} alt="MYVO Mobility Care Trust"></div><a class="mail" href="tel:+8618261020060">+86 18261020060</a><a class="mail" href="https://wa.me/8618261020060">WhatsApp +86 18261020060</a><span class="mail">WeChat +86 18261020060</span><p>MYVO — my world, on wheels. Electric resort vehicles built around your site. Paint, seating, enclosure and fleet livery configured for resorts, golf courses, campuses and property teams.</p></div><nav class="f-map"><div><h4>Vehicles</h4><a href="#fairway">Fairway</a><a href="#vista">Vista</a><a href="#ranger">Ranger</a><a href="#hauler">Hauler</a><a href="#heritage">Heritage</a><a href="#move">Move</a></div><div><h4>Customise</h4><a href="#contact">Paint</a><a href="#contact">Seats &amp; Interior</a><a href="#contact">Roof &amp; Enclosure</a><a href="#contact">Wheels &amp; Tyres</a><a href="#contact">Fleet Livery</a></div><div><h4>Applications</h4><a href="#support">Resorts &amp; Hotels</a><a href="#support">Golf Courses</a><a href="#support">Campuses</a><a href="#support">Industrial Parks</a><a href="#support">Municipal &amp; Property</a></div><div><h4>Support</h4><a href="#support">Spare Parts</a><a href="#support">Warranty</a><a href="#support">Manuals &amp; Downloads</a><a href="#support">Dealers</a><a href="#contact">Request a Quote</a></div></nav></div><div class="f-bottom"><span>© 2027 MYVO · Electric Resort Vehicles</span><span>Built around your site.</span></div></footer>
 
 <script>
-const colors=[["Deep Pine","#0a2e20"],["Myvo Green","#107a3e"],["Signal Lime","#a3e635"],["Sand","#e8dcc3"],["Pearl White","#f4f4f2"],["Burgundy","#6e1423"],["Navy","#1d3a5f"],["Graphite","#2b2f33"]];
-const box=document.getElementById("swatches"),name=document.getElementById("colorName");
-colors.forEach(([n,c],i)=>{const d=document.createElement("div");d.className="sw"+(i?"":" on");d.style.background=c;d.title=n;d.onclick=()=>{document.querySelectorAll(".sw").forEach(s=>s.classList.remove("on"));d.classList.add("on");name.textContent=n};box.appendChild(d)});
 </script>
 
 <script>import {Turntable} from '../lib/turntable.ts';window.MyvoTurntable=Turntable;</script>
